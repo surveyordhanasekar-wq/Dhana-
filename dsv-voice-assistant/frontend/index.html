@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b3d5c" />
+    <title>DSV AI குரல் உதவியாளர்</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <div class="logo">DSV</div>
+        <div>
+          <h1>AI குரல் உதவியாளர்</h1>
+          <p class="sub">V1 · தமிழ் · Browser prototype</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <label class="lbl">பயன்முறை</label>
+        <div class="modes" role="radiogroup">
+          <button class="mode active" data-mode="personal" role="radio" aria-checked="true">
+            <strong>தனிப்பட்ட உதவியாளர்</strong>
+            <span>உங்கள் வேலைகள், குறிப்புகள், நினைவூட்டல்</span>
+          </button>
+          <button class="mode" data-mode="professional" role="radio" aria-checked="false">
+            <strong>அழைப்பு முகவர்</strong>
+            <span>வாடிக்கையாளர் / workshop உடன் பேசுதல்</span>
+          </button>
+        </div>
+
+        <div id="codeRow" class="code-row" hidden>
+          <label class="lbl" for="accessCode">அணுகல் குறியீடு</label>
+          <input id="accessCode" type="password" autocomplete="off" placeholder="APP_ACCESS_CODE" />
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="big start">🎙️ பேசத் தொடங்கு</button>
+          <button id="muteBtn" class="small" disabled>🔇 Mute</button>
+          <button id="stopBtn" class="small stop" disabled>⏹ நிறுத்து</button>
+        </div>
+
+        <div class="status-row">
+          <span id="dot" class="dot"></span>
+          <span id="status">தயார்</span>
+        </div>
+        <p class="note">இந்த உரையாடல் AI-ஆல் செயலாக்கப்படுகிறது. உண்மையான வாடிக்கையாளர் தகவல்களை prototype-ல் பயன்படுத்த வேண்டாம்.</p>
+      </section>
+
+      <section class="card">
+        <div class="tx-head">
+          <label class="lbl">உரையாடல்</label>
+          <div class="tx-actions">
+            <button id="copyBtn" class="link">நகலெடு</button>
+            <button id="clearBtn" class="link">அழி</button>
+          </div>
+        </div>
+        <div id="transcript" class="transcript" aria-live="polite">
+          <p class="empty">"பேசத் தொடங்கு" அழுத்தி, microphone அனுமதி கொடுத்து தமிழில் பேசுங்கள்.</p>
+        </div>
+      </section>
+    </main>
+
+    <audio id="remoteAudio" autoplay playsinline></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
