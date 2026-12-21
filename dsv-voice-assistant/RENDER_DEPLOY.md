@@ -1,19 +1,17 @@
 # Render-ல் deploy செய்ய (மொபைலில் பயன்படுத்த)
 
-Render → **Deploy a Web Service** → GitHub repository: `surveyordhanasekar-wq/Dhana-`
+கூடுதல் package எதுவும் தேவையில்லை — server Python standard library மட்டுமே பயன்படுத்துகிறது.
 
 | Field | Value |
 |---|---|
-| Root Directory | `dsv-voice-assistant` |
+| Root Directory | (காலியாக விடவும்) |
 | Language | Python 3 |
-| Build Command | `pip install -r backend/requirements.txt` |
-| Start Command | `cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT` |
-| Instance Type | Free (அல்லது Starter) |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `python dsv-voice-assistant/backend/server.py` |
+| Instance Type | Free |
 
 Environment Variables:
 - `OPENAI_API_KEY` = உங்கள் புதிய OpenAI key
 - `APP_ACCESS_CODE` = நீங்கள் தேர்ந்தெடுக்கும் passcode
-- `PYTHON_VERSION` = `3.12.7`
 
-Deploy முடிந்ததும் `https://<பெயர்>.onrender.com`-ஐ மொபைலில் திறந்து, passcode கொடுத்து பேசலாம்.
-Windows laptop-ல் இயக்க: `backend/server.py` (கூடுதல் package தேவையில்லை).
+Windows laptop-ல்: `backend` folder-ல் `python server.py` (அல்லது DSV_START).

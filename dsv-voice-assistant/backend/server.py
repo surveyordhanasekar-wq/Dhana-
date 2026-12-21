@@ -3,6 +3,7 @@
 # Run:  python server.txt   (from the backend folder)   then open http://localhost:8000
 
 import json
+import os
 import sys
 import threading
 import urllib.error
@@ -16,11 +17,12 @@ sys.path.insert(0, str(BASE))
 from prompts import MODES  # noqa: E402
 
 DIST = BASE.parent / "frontend" / "dist"
-PORT = 8000
+PORT = int(os.environ.get("PORT", "8000"))
+HOST = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
 
 
 def load_env():
-    env = {}
+    env = {k: v for k, v in os.environ.items()}
     f = BASE / ".env"
     if f.exists():
         for line in f.read_text(encoding="utf-8-sig").splitlines():
@@ -28,7 +30,7 @@ def load_env():
             if not line or line.startswith("#") or "=" not in line:
                 continue
             k, v = line.split("=", 1)
-            env[k.strip()] = v.strip().strip('"').strip("'")
+            env.setdefault(k.strip(), v.strip().strip('"').strip("'"))
     return env
 
 
@@ -150,14 +152,15 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
     print("=" * 50)
     print(" DSV AI Voice Assistant V1")
     print(" App: http://localhost:%d" % PORT)
     print(" OpenAI key: %s" % ("OK" if API_KEY else "MISSING - backend\\.env"))
     print(" Niruththa indha window-ai moodavum (close this window to stop)")
     print("=" * 50)
-    threading.Timer(1.0, lambda: webbrowser.open("http://localhost:%d" % PORT)).start()
+    if HOST == "127.0.0.1":
+        threading.Timer(1.0, lambda: webbrowser.open("http://localhost:%d" % PORT)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
